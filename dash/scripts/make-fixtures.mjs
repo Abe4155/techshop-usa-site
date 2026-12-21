@@ -145,7 +145,10 @@ export async function makeAll() {
     const a = d.ai; const identifiers = []; const personal = [];
     if (a.idPhoto !== undefined && (d.imei || d.serial)) {
       const kind = a.idKind || 'imei', val = a.badImei ? d.imei.slice(0, 14) + String((Number(d.imei[14]) + 3) % 10) : (kind === 'imei' ? d.imei : d.serial);
-      identifiers.push({ kind, value: val, photo: a.idPhoto, box: { x: 0.25, y: 0.2, w: 0.5, h: 0.12 } });
+      const label = d.photos[a.idPhoto][0];
+      // boxes (normalised) of where each generator draws the identifier text
+      const BOX = { about: { x: 0.31, y: 0.45, w: 0.42, h: 0.07 }, sticker: { x: 0.28, y: 0.37, w: 0.46, h: 0.08 }, serial: { x: 0.28, y: 0.47, w: 0.46, h: 0.08 }, back: { x: 0.38, y: 0.71, w: 0.3, h: 0.05 }, bottom: { x: 0.12, y: 0.74, w: 0.76, h: 0.06 } };
+      identifiers.push({ kind, value: val, photo: a.idPhoto, box: BOX[label] || BOX.sticker });
     }
     for (const p of a.pii || []) for (const b of p.boxes) personal.push({ photo: p.photo, kind: 'message', box: { x: b[0] / W, y: (b[1] - 40) / H, w: b[2] / W, h: b[3] / H } });
     const photosOut = d.photos.map((_, i) => ({ index: i, role: (a.roles || [])[i] || 'other', device_in_frame: a.inFrame ? a.inFrame[i] : true, tilt_degrees: 0 }));

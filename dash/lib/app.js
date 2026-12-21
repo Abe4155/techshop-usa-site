@@ -43,8 +43,8 @@ export class DashApp {
     if (!buf?.length) throw new HttpError(400, 'Empty file');
     if (buf.length > MAX_BYTES) throw new HttpError(413, 'Photo is too large (25 MB max)');
     if (card.photos.length >= MAX_PHOTOS) throw new HttpError(400, `eBay allows ${MAX_PHOTOS} photos`);
-    const n = card.photos.length + 1 + (card.photoSeq || 0);
     card.photoSeq = (card.photoSeq || 0) + 1;
+    const n = card.photoSeq;
     const name = `p${n}.${(String(filename).split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'jpg'}`;
     this.store.putPhoto(card.id, 'orig', name, buf);
     card.photos.push({ name, include: true, bytes: buf.length });

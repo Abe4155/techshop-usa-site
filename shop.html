@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Techshop-USA live eBay listings</title>
+<meta name="description" content="Browse Techshop-USA's live eBay listings: phones, watches, tablets and laptops from our Detroit repair shop. Buy on eBay.">
+<link rel="canonical" href="https://www.techshop-usa.com/shop.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#0E1A2B;--navy-light:#16283F;--copper:#C4622D;--ink:#16202C;--muted:#5B6672;--line:#E4E1DA;--grey:#F4F2EE}
+body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit}
+.site-nav{background:var(--navy);padding:16px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand-name{font-family:'Space Grotesk',sans-serif;font-weight:700;color:#fff;text-decoration:none;letter-spacing:.03em}
+.nav-links{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:.92rem}.nav-links a{color:rgba(255,255,255,.8);text-decoration:none}
+h1{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;margin:22px 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.bar{position:sticky;top:0;z-index:4;background:#fff;padding:10px 0;border-bottom:1px solid var(--line)}
+.controls{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.controls .q{grid-column:1/-1}
+@media(min-width:760px){.controls{grid-template-columns:2fr 1fr 1fr 1fr}.controls .q{grid-column:auto}}
+input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #cfcac0;border-radius:8px;background:#fff;min-height:44px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid #cfcac0;border-radius:999px;padding:8px 14px;background:#fff;font:inherit;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.status{font-size:.85rem;color:var(--muted);margin:10px 0}
+.notice{background:#fff6e5;border:1px solid #f0d28a;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin:6px 0 20px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;background:#fff;transition:box-shadow .15s}
+.item:hover,.item:focus-visible{box-shadow:0 4px 18px rgba(14,26,43,.14)}
+.item .im{aspect-ratio:1;background:var(--grey);display:flex;align-items:center;justify-content:center;color:#999;font-size:.8rem}
+.item img{width:100%;height:100%;object-fit:contain;display:block}
+.item .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item .t{font-size:.88rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item .p{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem}
+.item .c{font-size:.78rem;color:var(--muted)}
+.item .go{margin-top:auto;color:var(--copper);font-weight:600;font-size:.85rem}
+.skel{height:260px;border-radius:12px;background:linear-gradient(90deg,#f1efea,#faf9f6,#f1efea);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.more{display:block;margin:0 auto 24px;padding:12px 26px;border:0;border-radius:8px;background:var(--navy);color:#fff;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:.82rem}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="site-nav"><div class="wrap nav-inner"><a class="brand-name" href="index.html">TECHSHOP-USA</a><ul class="nav-links"><li><a href="index.html">Wholesale</a></li><li><a href="shop.html" aria-current="page">Shop</a></li></ul></div></nav>
+<div class="wrap">
+<h1>Shop our live eBay listings</h1>
+<p class="sub">Tested devices from our Detroit repair shop. Tap an item to buy it on eBay.</p>
+<div class="bar"><div class="controls" role="search">
+<input class="q" id="q" type="search" placeholder="Search iPhone, Galaxy, MacBook..." aria-label="Search listings" autocomplete="off" enterkeyhint="search">
+<input id="min" type="number" inputmode="decimal" min="0" placeholder="Min $" aria-label="Minimum price">
+<input id="max" type="number" inputmode="decimal" min="0" placeholder="Max $" aria-label="Maximum price">
+<select id="sort" aria-label="Sort"><option value="new">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Device type"></div></div>
+<div id="notice"></div>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+<button class="more" id="more" hidden>Show more</button>
+<footer>Listings, prices and photos come from eBay and can change at any time. Purchases are completed on eBay. Techshop-USA does not take payment on this page.</footer>
+</div>
+<script>
+(function(){
+var TYPES=[['all','All'],['phone','Phones'],['watch','Watches'],['tablet','Tablets'],['laptop','Laptops'],['parts','Parts']];
+var st={type:'all',page:1,per:24,items:[],total:0};
+var $=function(i){return document.getElementById(i)};
+var API=(window.SHOP_API||'/api/listings');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n,cur){try{return new Intl.NumberFormat('en-US',{style:'currency',currency:cur||'USD'}).format(n)}catch(e){return '$'+Number(n).toFixed(2)}}
+function ago(iso){if(!iso)return '';var m=Math.round((Date.now()-new Date(iso))/60000);return m<1?'just now':m<60?m+' min ago':Math.round(m/60)+' h ago'}
+function chips(counts){$('chips').innerHTML=TYPES.map(function(t){var n=t[0]==='all'?Object.keys(counts||{}).reduce(function(a,k){return a+counts[k]},0):(counts&&counts[t[0]]||0);return (t[0]!=='all'&&!n)?'':'<button class="chip" data-t="'+t[0]+'" aria-pressed="'+(st.type===t[0])+'">'+t[1]+(n?' '+n:'')+'</button>'}).join('')}
+function card(i){return '<a class="item" href="'+esc(i.url)+'" target="_blank" rel="noopener nofollow"><div class="im">'+(i.image?'<img loading="lazy" decoding="async" alt="'+esc(i.title)+'" src="'+esc(i.image)+'" onerror="this.remove()">':'No photo')+'</div><div class="b"><div class="t">'+esc(i.title)+'</div><div class="p">'+money(i.price,i.currency)+'</div><div class="c">'+esc(i.condition)+'</div><div class="go">View on eBay &rarr;</div></div></a>'}
+var ctl,timer;
+function load(append){
+  if(ctl)ctl.abort();ctl=new AbortController();
+  var p=new URLSearchParams({q:$('q').value.trim(),type:st.type,min:$('min').value,max:$('max').value,sort:$('sort').value,page:st.page,per:st.per});
+  if(!append)$('status').textContent='Loading...';
+  fetch(API+'?'+p,{signal:ctl.signal}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+    st.items=append?st.items.concat(d.items):d.items;st.total=d.total;chips(d.counts);
+    $('notice').innerHTML=d.error?'<div class="notice" role="alert">'+esc(d.error)+(d.down?' <a href="https://www.ebay.com/sch/i.html?_ssn=techshop-usa" rel="noopener">See our eBay shop</a>':'')+'</div>':'';
+    $('grid').innerHTML=st.items.length?st.items.map(card).join(''):'<div class="empty" style="grid-column:1/-1">'+(d.down?'Our listings are not loading right now.':'No listings match. Try fewer filters.')+'</div>';
+    $('status').textContent=d.down?'':d.total+' listing'+(d.total===1?'':'s')+(d.updatedAt?' · updated '+ago(d.updatedAt):'');
+    $('more').hidden=st.items.length>=d.total;
+  }).catch(function(e){if(e.name==='AbortError')return;$('notice').innerHTML='<div class="notice" role="alert">We could not load the listings. Check your connection and try again, or <a href="https://www.ebay.com/sch/i.html?_ssn=techshop-usa" rel="noopener">visit our eBay shop</a>.</div>';$('status').textContent='';$('grid').innerHTML=''});
+}
+function reset(){st.page=1;load(false)}
+$('q').addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(reset,250)});
+['min','max'].forEach(function(i){$(i).addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(reset,350)})});
+$('sort').addEventListener('change',reset);
+$('chips').addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;st.type=b.dataset.t;reset()});
+$('more').addEventListener('click',function(){st.page++;load(true)});
+chips({});load(false);
+})();
+</script>
+</body>
+</html>

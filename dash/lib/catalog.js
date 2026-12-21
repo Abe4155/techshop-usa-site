@@ -43,8 +43,9 @@ export function detectModel(text) {
     return { brand: 'Google', model: `Pixel ${m[1]}${m[2] ? ' ' + m[2].replace(/\b\w/g, (c) => c.toUpperCase()) : ''}`, type: 'phone', inferred: false };
   }
   if ((m = t.match(/\biphone\s*(1[0-9]|[5-9]|xs max|xs|xr|x|se)(?:\s*(pro\s*max|pro|plus|max|mini|e|air))?/i))) {
-    const model = `iPhone ${m[1].toUpperCase() === m[1] || /^\d/.test(m[1]) ? m[1] : m[1]}${m[2] ? ' ' + m[2].replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\s+/g, ' ') : ''}`.replace('Xs', 'XS').replace('Xr', 'XR');
-    return { brand: 'Apple', model: model.replace(/\bse\b/i, 'SE'), type: 'phone', inferred: false };
+    const gen = /^\d/.test(m[1]) ? m[1] : m[1].toUpperCase().replace(/ MAX$/, ' Max');
+    const model = `iPhone ${gen}${m[2] ? ' ' + m[2].replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\s+/g, ' ') : ''}`;
+    return { brand: 'Apple', model, type: 'phone', inferred: false };
   }
   // bare "14 pro 256": the note never says iPhone. Guess Apple but mark inferred.
   if ((m = t.match(/(?:^|[\s,])(1[0-9])\s*(pro\s*max|pro|plus|mini)\b/i)) || (m = t.match(/(?:^|[\s,])(1[0-9])\s+(?=\d{2,3}\s*(?:gb|g)\b)/i))) {
