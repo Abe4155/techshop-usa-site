@@ -62,6 +62,7 @@ export function createServer(cfg, overrides = {}) {
         return json(res, 200, r, { 'cache-control': 'public, max-age=60, stale-while-revalidate=300', 'access-control-allow-origin': '*' });
       }
       if (p === '/shop' || p === '/shop.html') return serveStatic(res, path.join(ROOT, '..', 'shop.html')) || json(res, 404, { error: 'missing' });
+      if (p === '/favicon.ico') { res.writeHead(204); return res.end(); }
       if (p === '/api/health') return json(res, 200, { ok: true });
       if (req.method === 'POST' && p === '/api/login') {
         const body = await readJson(req); const key = `${req.socket.remoteAddress}|${String(body.name).toLowerCase()}`;
@@ -127,10 +128,10 @@ export function createServer(cfg, overrides = {}) {
     const l = g.listing; const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 body{margin:0;font:14px/1.45 Arial,sans-serif;color:#191919;background:#fff}.wrap{max-width:1100px;margin:auto;padding:12px}.top{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:720px){.top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
-.main{width:100%;aspect-ratio:1;object-fit:contain;background:#f7f7f7;border:1px solid #e5e5e5}.th{display:flex;gap:6px;overflow:auto;margin-top:6px}.th img{width:56px;height:56px;object-fit:cover;border:1px solid #ddd;cursor:pointer}
+.main{width:100%;aspect-ratio:1;object-fit:contain;background:#f7f7f7;border:1px solid #e5e5e5}.stage .main{display:none}${photos.map((p, i) => `#g${i}:checked~.stage .m${i}{display:block}`).join('')}.th{display:flex;gap:6px;overflow:auto;margin-top:6px}.th img{width:56px;height:56px;object-fit:cover;border:1px solid #ddd;cursor:pointer}
 h1{font-size:20px;line-height:1.25;margin:0 0 8px;font-weight:600}.price{font-size:26px;font-weight:700;margin:6px 0}.row{margin:4px 0;color:#444}.btn{display:block;text-align:center;border-radius:24px;padding:11px;margin:8px 0;font-weight:700;border:2px solid #3665f3}.b1{background:#3665f3;color:#fff}.b2{color:#3665f3}.desc{margin-top:16px;border-top:1px solid #ddd;padding-top:12px}.tag{background:#eef6e8;color:#2c5d14;border-radius:4px;padding:2px 6px;font-size:12px}
 table.s{border-collapse:collapse;margin-top:10px}table.s td{padding:4px 14px 4px 0;vertical-align:top}table.s td:first-child{color:#767676}</style></head><body><div class="wrap">
-<div class="top"><div>${photos.length ? `<img class="main" id="m" src="/api/cards/${esc(g.id)}/photo/clean/${esc(photos[0].cleanName)}"><div class="th">${photos.map((p) => `<img src="/api/cards/${esc(g.id)}/photo/clean/${esc(p.cleanName)}" onclick="document.getElementById('m').src=this.src">`).join('')}</div>` : '<div class="main"></div>'}</div>
+<div class="top"><div>${photos.length ? `${photos.map((p, i) => `<input type="radio" name="g" id="g${i}" ${i === 0 ? 'checked' : ''} hidden>`).join('')}<div class="stage">${photos.map((p, i) => `<img class="main m${i}" alt="" src="/api/cards/${esc(g.id)}/photo/clean/${esc(p.cleanName)}">`).join('')}</div><div class="th">${photos.map((p, i) => `<label for="g${i}"><img alt="photo ${i + 1}" src="/api/cards/${esc(g.id)}/photo/clean/${esc(p.cleanName)}"></label>`).join('')}</div>` : '<div class="main"></div>'}</div>
 <div><h1>${esc(l?.title || '')}</h1><div class="row">Condition: <b>${esc(g.fields?.condition?.value === 'for_parts' ? 'For parts or not working' : g.fields?.condition?.value === 'open_box' ? 'Open box' : g.fields?.condition?.value === 'new' ? 'New' : 'Used')}</b></div>
 <div class="price">US $${Number(g.fields?.price?.value || 0).toFixed(2)}</div><div class="row">Free shipping &middot; ${esc(g.defaults?.returns?.days || 14)} day returns &middot; Ships within ${esc(g.defaults?.handlingDays)} business day</div>
 <a class="btn b1">Buy It Now</a><a class="btn b2">Add to cart</a>${g.defaults?.bestOffer ? '<a class="btn b2">Make offer</a>' : ''}

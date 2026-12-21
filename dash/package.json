@@ -8,8 +8,8 @@
     "start": "node server.js",
     "test": "node --test --test-concurrency=1 tests/unit/",
     "fixtures": "node scripts/make-fixtures.mjs",
-    "e2e": "node tests/e2e/run-e2e.mjs",
-    "browser": "node tests/browser/run-browser.mjs",
+    "e2e": "node --test --test-concurrency=1 tests/e2e/",
+    "browser": "node --test --test-concurrency=1 --test-timeout=240000 tests/browser/",
     "user": "node scripts/user.mjs"
   },
   "dependencies": { "sharp": "^0.34.0" },

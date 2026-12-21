@@ -5,3 +5,4 @@ tests/fixtures/out
 .env.local
 *.log
 shots-tmp
+proof
